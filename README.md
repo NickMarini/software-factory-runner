@@ -1,3 +1,12 @@
+# GIANT NOTE HERE! THIS WILL ACCESS YOUR GITHUB IF THAT IS WHAT YOU HAVE ON TERMINAL
+
+This is probably dangerous to users who don't know how to set things up, it gives a lot of control to the agent, but hey,
+this should probably be run on a computer which does not matter too much to you or in its own user, and you should probably
+have a github of its own for your agent stuff, but you don't, do you? That would just be silly. Anyways, have fun! Ask it to
+make itself more secure and it probably will.
+
+Now for the formal AI generated fluff on what to do.
+
 # Software Factory Runner
 
 A crew of Claude agents that builds your software the careful way, on your Mac, while you stay in charge.
