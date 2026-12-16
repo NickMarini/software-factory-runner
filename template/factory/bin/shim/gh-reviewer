@@ -1,0 +1,11 @@
+#!/bin/bash
+# gh, as the optional reviewer bot (REVIEWER="app"): used only to post reviews, so they count as real GitHub approvals. Every call gets a fresh token from the project's GitHub App (app_token.py caches it for
+# 50 minutes), so a long run never runs out of access, and gh never falls back to your own GitHub account:
+# when the App's token can't be made, the call fails instead.
+SF="$HOME/.software-factory"; HERE="$(cd "$(dirname "$0")/.." && pwd)"; WS="$(cd "$HERE/../.." && pwd)"
+set -a; . "$WS/factory/config.env"; set +a
+export SF_SECRETS_DIR="$SF/secrets"
+GH_TOKEN="$("$SF/tools/py/bin/python" "$HERE/app_token.py" token --as reviewer)" || { echo "gh (reviewer): could not get the reviewer App's token; see '$SLUG doctor'" >&2; exit 1; }
+export GH_TOKEN
+for g in /opt/homebrew/bin/gh /usr/local/bin/gh /usr/bin/gh; do [ -x "$g" ] && exec "$g" "$@"; done
+echo "gh (reviewer): GitHub's gh is not installed" >&2; exit 1

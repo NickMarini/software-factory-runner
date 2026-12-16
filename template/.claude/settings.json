@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "defaultMode": "auto",
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(su *)",
+      "Bash(doas *)",
+      "Bash(gh auth *)",
+      "Bash(/opt/homebrew/bin/gh *)",
+      "Bash(/usr/local/bin/gh *)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f *)",
+      "Bash(git push * -f)",
+      "Bash(git push * +*)",
+      "Bash(git push origin main*)",
+      "Bash(git push origin HEAD:main*)",
+      "Bash(git stash*)",
+      "Bash(git config --global*)",
+      "Bash(gh repo delete*)",
+      "Bash(gh repo edit*)",
+      "Bash(gh secret*)",
+      "Bash(gh variable*)",
+      "Bash(gh api * -X DELETE*)",
+      "Bash(gh api -X DELETE*)",
+      "Bash(security *)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf $HOME*)",
+      "Read(~/.software-factory/secrets/**)",
+      "Edit(~/.software-factory/secrets/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.aws/**)",
+      "Read(**/.env)",
+      "Read(**/.env.*)"
+    ]
+  },
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+  },
+  "enabledMcpjsonServers": [
+    "playwright"
+  ]
+}
